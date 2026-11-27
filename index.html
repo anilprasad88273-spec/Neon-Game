@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="theme-color" content="#08051b">
+
+    <title>Neon Wildlife | Memory Arcade</title>
+
+    <link rel="stylesheet" href="./style.css">
+
+    <script src="./script.js" defer></script>
+</head>
+
+<body>
+
+    <main>
+
+        <header>
+            <small>✦ WILDLIFE MEMORY ARCADE ✦</small>
+
+            <h1>NEON WILDLIFE</h1>
+
+            <small>MATCH • EXPLORE • WIN</small>
+        </header>
+
+        <!-- Game Statistics -->
+
+        <section class="hud" aria-label="Game statistics">
+
+            <div>
+                <small>MOVES</small>
+                <b id="moves">0</b>
+            </div>
+
+            <div>
+                <small>TIME</small>
+                <b id="time">00:00</b>
+            </div>
+
+            <div>
+                <small>SCORE</small>
+                <b id="score">0</b>
+            </div>
+
+            <div>
+                <small>COMBO</small>
+                <b id="combo">×0</b>
+            </div>
+
+        </section>
+
+        <!-- Level Selection -->
+
+        <section class="levels" aria-label="Choose level">
+
+            <button data-level="1" class="active">
+                LEVEL 1
+                <small>12 Cards</small>
+            </button>
+
+            <button data-level="2">
+                LEVEL 2
+                <small>16 Cards</small>
+            </button>
+
+            <button data-level="3">
+                LEVEL 3
+                <small>20 Cards</small>
+            </button>
+
+        </section>
+
+        <!-- Controls -->
+
+        <section class="controls">
+
+            <button id="restart">
+                ↻ Restart
+            </button>
+
+            <button id="mute" aria-pressed="false">
+                ♫ Sound on
+            </button>
+
+            <button id="top">
+                🏆 Top Scores
+            </button>
+
+        </section>
+
+        <!-- Game Board -->
+
+        <div class="board-shell">
+            <div id="board"></div>
+        </div>
+
+        <!-- Progress -->
+
+        <div class="progress-info">
+
+            <span id="pairs">
+                0/6 pairs
+            </span>
+
+            <span id="best">
+                🏆 High score: 0
+            </span>
+
+        </div>
+
+        <div class="progress">
+            <div id="bar"></div>
+        </div>
+
+        <footer id="status" aria-live="polite">
+            Find the matching animals!
+        </footer>
+
+    </main>
+
+    <!-- Victory Screen -->
+
+    <dialog id="victory">
+
+        <div class="trophy">🏆</div>
+
+        <h2>Wildlife Victory!</h2>
+
+        <div id="stars" class="stars"></div>
+
+        <p id="result"></p>
+
+        <p id="record"></p>
+
+        <button id="next" class="primary">
+            Next Level →
+        </button>
+
+        <button id="again">
+            ↻ Play Again
+        </button>
+
+        <canvas id="confetti"></canvas>
+
+    </dialog>
+
+    <!-- Top 5 Leaderboard -->
+
+    <dialog id="leaderboard">
+
+        <h2>🏆 Top 5 Scores</h2>
+
+        <label for="rank-level">
+            Select level
+        </label>
+
+        <select id="rank-level">
+
+            <option value="1">
+                Level 1 — 12 Cards
+            </option>
+
+            <option value="2">
+                Level 2 — 16 Cards
+            </option>
+
+            <option value="3">
+                Level 3 — 20 Cards
+            </option>
+
+        </select>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Score</th>
+                    <th>Moves</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+
+            <tbody id="rank-body"></tbody>
+
+        </table>
+
+        <p id="empty">
+            No scores yet. Complete a game!
+        </p>
+
+        <small>Saved on this device.</small>
+
+        <button id="close" class="primary">
+            Back to Game
+        </button>
+
+    </dialog>
+
+</body>
+</html>
